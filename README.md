@@ -1,12 +1,12 @@
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
--- COORDENADAS
+
 local BANK   = Vector3.new(-284.94, 5.48, 511.31)
 local STORE  = Vector3.new(-41.76, 3.50, 254.39)
 local ESCAPE = Vector3.new(1368.90, 33.23, -641.10)
 
--- TP DIRETO (NÃO SOBE / NÃO AFUNDA)
+
 local function tpDirect(pos)
 	local char = player.Character or player.CharacterAdded:Wait()
 	local hrp = char:WaitForChild("HumanoidRootPart")
@@ -30,7 +30,7 @@ local function tpDirect(pos)
 	hrp.CFrame = CFrame.new(finalPos)
 end
 
--- GUI
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "menu fram broh by cezar"
 gui.Parent = player.PlayerGui
@@ -66,7 +66,7 @@ local function makeButton(text, y, callback)
 	b.MouseButton1Click:Connect(callback)
 end
 
--- BOTÕES
+
 makeButton("🏦 Banco", 0.25, function()
 	tpDirect(BANK)
 end)
